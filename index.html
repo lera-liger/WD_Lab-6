@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grid Layout</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 40% 40% 20%;
+    grid-template-rows: 100px 100px 150px 100px;
+    grid-template-areas: 
+        "wide-block full-width ."
+        "bottom-block bottom-block ."
+        "big-block . ."
+        ". . footer";
+    gap: 10px;
+    width: 800px;
+    height: 600px;
+    margin: 20px auto;
+    border: 1px solid #f5f5f5;
+    padding: 10px;
+}
+
+.grid-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.wide-block {
+    grid-area: wide-block;
+    background-color: #b0e5b3;
+}
+
+.full-width {
+    grid-area: full-width;
+    background-color: #fae167;
+}
+
+.bottom-block {
+    grid-area: bottom-block;
+    background-color: #f1a53a;
+}
+
+.big-block {
+    grid-area: big-block;
+    background-color: #f4bbba;
+    width: 250px;
+    height: 250px;
+}
+
+.footer {
+    grid-area: footer;
+    background-color: #5e94fa;
+    width: 160px;
+    height: 60px;
+}
+</style>
+</head>
+<body>
+<div class="grid-container">
+    <div class="grid-item wide-block">Широкий блок</div>
+    <div class="grid-item full-width">Во всю ширину</div>
+    <div class="grid-item bottom-block">Нижний блок</div>
+    <div class="grid-item big-block">Большой блок</div>
+    <div class="grid-item footer">Футер</div>
+</div>
+</body>
+</html>
